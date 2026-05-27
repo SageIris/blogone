@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ohh_D - 个人博客</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Ohh_D</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">首页</a></li>
+            <li><a href="about.html">关于我</a></li>
+            <li><a href="projects.html">项目作品</a></li>
+            <li><a href="blog.html">技术博客</a></li>
+            <li><a href="contact.html">联系我</a></li>
+        </ul>
+    </nav>
+
+    <!-- 轮播图（使用本地图片） -->
+    <div class="carousel" id="carousel">
+        <div class="carousel-inner" id="carouselInner">
+            <div class="carousel-item" style="background-image: url('img/banner1.jpg')">
+                欢迎来到 Ohh_D 的博客
+            </div>
+            <div class="carousel-item" style="background-image: url('img/banner2.jpg')">
+                分享技术与生活
+            </div>
+            <div class="carousel-item" style="background-image: url('img/banner3.jpg')">
+                前端开发学习之路
+            </div>
+        </div>
+        <button class="carousel-btn prev" onclick="changeSlide(-1)">❮</button>
+        <button class="carousel-btn next" onclick="changeSlide(1)">❯</button>
+    </div>
+
+    <!-- 精选项目卡片（纯色块） -->
+    <div class="container">
+        <h2 class="section-title">📁 精选项目</h2>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-color-block" style="background: #81c784;">
+                    🎵 音乐播放器
+                </div>
+                <div class="card-body">
+                    <p>仿QQ音乐播放器，支持切歌、进度条、天气。</p>
+                    <a href="https://sageiris.github.io/music/" target="_blank">在线演示 →</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-color-block" style="background: #64b5f6;">
+                    👤个人简介
+                </div>
+                <div class="card-body">
+                    <p>轻简历，展示个人经历与技能。</p>
+                    <a href="https://sageiris.github.io/my-resume/" target="_blank">在线演示 →</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-color-block" style="background: #64b5f6;">
+                    🌤️ 天气预报
+                </div>
+                <div class="card-body">
+                    <p>调用免费API显示实时天气。</p>
+                    <a href="https://sageiris.github.io/weather-forecast/" target="_blank">在线演示 →</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-color-block" style="background: #ffb74d;">
+                    🧮 时钟与计算器
+                </div>
+                <div class="card-body">
+                    <p>JavaScript 实现交互式计算器与动态时钟。</p>
+                    <a href="https://sageiris.github.io/clock/" target="_blank">在线演示 →</a>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-color-block" style="background: #ba68c8;">
+                    📋 待办与轮播
+                </div>
+                <div class="card-body">
+                    <p>TodoList 类和轮播图组件。</p>
+                    <a href="https://sageiris.github.io/carouse-chart/" target="_blank">在线演示 →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2025 Ohh_D · 托管于 <a href="https://pages.github.com" target="_blank">GitHub Pages</a></p>
+        <p>📖 开发文档：<a href="https://blog.csdn.net/你的CSDN用户名" target="_blank">CSDN 博客</a></p>
+    </footer>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-item');
+        const totalSlides = slides.length;
+        const carouselInner = document.getElementById('carouselInner');
+
+        function showSlide(index) {
+            currentSlide = (index + totalSlides) % totalSlides;
+            carouselInner.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        function changeSlide(dir) {
+            showSlide(currentSlide + dir);
+        }
+
+        setInterval(() => changeSlide(1), 4000);
+    </script>
+</body>
+</html>

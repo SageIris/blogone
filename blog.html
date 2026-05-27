@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>技术博客 - Ohh_D</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .article {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .article h2 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.6rem;
+        }
+        .article .meta {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        .article p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        .article pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+        .article h3 {
+            color: var(--accent);
+            margin: 20px 0 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Ohh_D</div>
+        <ul class="nav-links">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="about.html">关于我</a></li>
+            <li><a href="projects.html">项目作品</a></li>
+            <li><a href="blog.html" class="active">技术博客</a></li>
+            <li><a href="contact.html">联系我</a></li>
+        </ul>
+    </nav>
+
+    <div class="container" style="max-width: 800px;">
+        <h2 class="section-title">📝 技术文章</h2>
+
+        <!-- 第一篇文章 -->
+        <article class="article">
+            <h2>Flexbox 布局完全指南</h2>
+            <p class="meta">发布于 2025年6月 · 前端开发</p>
+            <p>Flexbox（弹性盒子）是CSS3中用来创建灵活布局的强大工具。它能让容器里的子元素自动调整大小和位置，特别适合做导航栏、卡片排列和页面整体结构。</p>
+            <h3>核心概念</h3>
+            <p>使用Flexbox需要两步：首先给<strong>父容器</strong>设置 <code>display: flex;</code>，然后通过不同的属性控制子元素的排列方式。</p>
+            <h3>常用属性</h3>
+            <p>对于父容器：<code>justify-content</code> 控制主轴对齐，<code>align-items</code> 控制交叉轴对齐，<code>flex-wrap</code> 控制换行。对于子元素：<code>flex-grow</code> 分配剩余空间，<code>flex-shrink</code> 缩小比例，<code>flex-basis</code> 初始大小。</p>
+            <h3>实战代码</h3>
+            <pre><code>.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}</code></pre>
+            <p>Flexbox 极大地简化了布局，是现代前端开发的必备技能。</p>
+        </article>
+
+        <!-- 第二篇文章 -->
+        <article class="article">
+            <h2>响应式设计入门</h2>
+            <p class="meta">发布于 2025年6月 · 响应式布局</p>
+            <p>响应式设计让网站在手机、平板和电脑上都能有好的显示效果。核心是使用CSS媒体查询 <code>@media</code> 根据屏幕宽度切换样式。</p>
+            <pre><code>@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+    }
+}</code></pre>
+            <p>同时需要在HTML头部添加 viewport 元标签：<code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code>，才能让手机正确渲染页面。</p>
+            <p>在这个博客项目中，我设置了多个断点，让导航栏和卡片在不同屏幕下自动调整布局，大大提升了移动端体验。</p>
+        </article>
+    </div>
+
+    <footer class="footer">
+        <p>© 2025 Ohh_D</p>
+    </footer>
+</body>
+</html>
